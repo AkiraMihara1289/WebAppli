@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 顧客データ分析ダッシュボード
 
-## Getting Started
+cust.csv 形式の顧客データを分析するダッシュボードです。
 
-First, run the development server:
+## 技術スタック
+
+- **Next.js** (App Router)
+- **React**
+- **TypeScript**
+- **Tailwind CSS**
+- **Base UI** (`@base-ui/react`) - ヘッドレスUIコンポーネント
+- **Recharts** - グラフ
+
+## セットアップ
+
+```bash
+npm install
+```
+
+## 開発
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+ブラウザで http://localhost:3000 を開いてください。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## ビルド
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+プロジェクトパスに日本語が含まれる場合、Turbopack でエラーになるため Webpack でビルドします。
 
-## Learn More
+```bash
+npm run build
+npm run start
+```
 
-To learn more about Next.js, take a look at the following resources:
+## データ
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- 初期表示: `public/data/cust.csv` を自動読み込みします。
+- 「CSVを選択」ボタンから任意の cust.csv 形式のファイルをアップロードできます。
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### CSV 形式（例）
 
-## Deploy on Vercel
+- customerid, lastname, firstname, areacode, area, birthday, age, sex, totalprice, lastorderdate
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 機能
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- KPI: 顧客数・総売上・平均購入額・都道府県数
+- 地域別顧客数（上位15件）
+- 年齢層別・性別・購入額分布
+- 最終注文年別トレンド
